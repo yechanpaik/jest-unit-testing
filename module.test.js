@@ -41,6 +41,17 @@ test("Testing containsNumber none -- failure", () => {
   expect(got).toBe(expected);
 });
 
+test("Testing containsNumber number -- failure", () => {
+  const expected = "Input should be a string";
+  expect(() => mut.containsNumbers(1).toThrow(expected));
+});
+
+test("Testing containsNumber multiple -- success", () => {
+  const expected = true;
+  const got = mut.containsNumbers("1two3");
+  expect(got).toBe(expected);
+});
+
 test("Testing containsNumber char -- failure", () => {
   const expected = false;
   const got = mut.containsNumbers("a");
